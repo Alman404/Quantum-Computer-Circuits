@@ -1,0 +1,19 @@
+from qiskit import QuantumCircuit
+from qiskit_aer import Aer
+from qiskit import transpile
+
+qc = QuantumCircuit.from_qasm_file("/content/P3_tiny_ripple.qasm")
+qc.measure_all()
+
+sim = Aer.get_backend("qasm_simulator")
+
+compiled_circuit = transpile(qc, sim)
+
+result = sim.run(compiled_circuit, shots=30000).result()
+
+counts = result.get_counts()
+
+sorted_counts = sorted(counts.items(), key=lambda x: x[1], reverse=True)
+
+print("Top Result: ", sorted_counts[:7])
+print("Answer: ", sorted_counts[0][0])
